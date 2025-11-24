@@ -1,3 +1,3 @@
 # Sistema de partículas
 
-Este es un proyecto que resuelve un sistema de partículas que se crean en la posición del mouse 
+Este es un proyecto que resuelve un sistema de partículas que se crean en la posición del mouse
