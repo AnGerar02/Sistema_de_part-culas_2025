@@ -1,1 +1,3 @@
-# Sistema_de_partículas_2025
+# Sistema de partículas
+
+Este es un proyecto que resuelve un sistema de partículas que se crean en la posición del mouse 
