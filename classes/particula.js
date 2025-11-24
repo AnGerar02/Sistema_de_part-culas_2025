@@ -3,39 +3,40 @@ class Particula {
     this.pos = createVector(_x, _y);
 
     this.vel = p5.Vector.random2D();
-    this.vel.setMag(random(0.5, 2));
+    this.vel.setMag(random(2, 8));
 
-    this.tVida = int(random(100, 500));
-    this.tVidaInicial = this.tVida;
+    this.tVida = random(30, 70);
+    this.vidaInicial = this.tVida;
+
+    let r = random(200, 255);
+    let g = random(40, 180);
+    let b = random(0, 20);
+
+    this.c = color(r, g, b, 255);
+
+    this.diam = random(2, 6);
     this.estaMuerta = false;
-    this.diam = random(10, 30);
-
-    this.velAngular = random(-0.1, 0.1);
-
-    this.c = color(random(450, 550), random(50, 100), random(0, 390));
-
-    console.log("Estooooy vivo!");
   }
 
   update() {
-    if (!this.estaMuerta) {
-      this.pos.add(this.vel);
-      this.vel.rotate(random(this.velAngular));
-      this.tVida -= 1;
-    }
+    this.pos.add(this.vel);
 
-    if (this.tVida <= 0 && !this.estaMuerta) {
-      console.log("Estooooy muerto!");
-      this.estaMuerta = true;
-    }
+    // esto era como una gravedad ya que se está cayendo entonces como en el eje de las y positivo es hacia abajo va positivo y se suma el 0.03
+    this.vel.y += 0.03;
+
+    this.tVida--;
+    if (this.tVida <= 0) this.estaMuerta = true;
   }
 
   display() {
+    // este es solo para la transparencia por eso ocupamos this.c.setAlpha(alpha) que es para transparencia
+    let alpha = map(this.tVida, 0, this.vidaInicial, 0, 255);
+    this.c.setAlpha(alpha);
+
     fill(this.c);
-    noStroke();
 
-    this.diamFinal = map(this.tVida, this.tVidaInicial, 0, this.diam, 0);
-
-    circle(this.pos.x, this.pos.y, this.diamFinal);
+    // este es lo mismo que hace arriba pero con el tamaño
+    let d = map(this.tVida, 0, this.vidaInicial, 0, this.diam);
+    circle(this.pos.x, this.pos.y, d);
   }
 }
