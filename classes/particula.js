@@ -21,7 +21,7 @@ class Particula {
   update() {
     this.pos.add(this.vel);
 
-    // esto era como una gravedad ya que se está cayendo entonces como en el eje de las y positivo es hacia abajo va positivo y se suma el 0.03
+    // esto eraaaaa como una gravedad ya que se está cayendo entonces como en el eje de las y positivo es hacia abajo va positivo y se suma el 0.03
     this.vel.y += 0.03;
 
     this.tVida--;
@@ -29,13 +29,13 @@ class Particula {
   }
 
   display() {
-    // este es solo para la transparencia por eso ocupamos this.c.setAlpha(alpha) que es para transparencia
+    // este es solo para la transparenciaaaa por eso ocupamos this.c.setAlpha(alpha) que es para transparencia segun lo que me dijo la I.A
     let alpha = map(this.tVida, 0, this.vidaInicial, 0, 255);
     this.c.setAlpha(alpha);
 
     fill(this.c);
 
-    // este es lo mismo que hace arriba pero con el tamaño
+    // este es lo mismo que hace arriba pero ahora cambia con el tamaó
     let d = map(this.tVida, 0, this.vidaInicial, 0, this.diam);
     circle(this.pos.x, this.pos.y, d);
   }

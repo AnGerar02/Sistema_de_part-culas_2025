@@ -46,9 +46,7 @@ function mouseClicked() {
 }
 
 function explosion(x, y) {
-  if (boomSound.isPlaying()) boomSound.stop();
-  boomSound.play();
-
+  boomSound.play(); // NO lo detengas nunca
   for (let i = 0; i < random(60, 120); i++) {
     particulas.push(new Particula(x, y));
   }
